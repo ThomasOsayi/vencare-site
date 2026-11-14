@@ -7,7 +7,7 @@ import { connectFirestoreEmulator, getFirestore, type Firestore } from "firebase
 import { firebaseConfig as config, useFirebaseEmulators as useEmulators } from "./config";
 
 /** True when the web config is present. Without it the admin runs on sample data. */
-export const firebaseConfigured = Boolean(config.apiKey && config.projectId);
+export const firebaseConfigured = process.env.NEXT_PUBLIC_ADMIN_SAMPLE !== "1" && Boolean(config.apiKey && config.projectId);
 
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;

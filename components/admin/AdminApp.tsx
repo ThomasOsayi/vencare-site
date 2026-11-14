@@ -113,16 +113,74 @@ export default function AdminApp({ userName, email, onSignOut }: Props) {
 
   const title = VIEWS.find((v) => v.id === view)!.label;
 
+  // Phone account menu (sign out, export). Closes on outside tap or Escape.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onDown = (e: PointerEvent) => menuRef.current && !menuRef.current.contains(e.target as Node) && setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
+  const go = (v: View) => {
+    if (v === view) return window.scrollTo({ top: 0, behavior: "smooth" });
+    setView(v);
+    window.scrollTo({ top: 0 });
+  };
+
+  const initials = userName.slice(0, 2).toUpperCase();
+  const logo = (
+    <svg width="26" height="30" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1.5L28 6v10.5c0 7.6-5.4 13.6-13 16-7.6-2.4-13-8.4-13-16V6z" fill="#fff" /><path d="M8.5 11l6.5 13 6.5-13" stroke="#FF5A1F" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  );
+
   return (
     <div className="shell">
+      {/* Phone/tablet app bar */}
+      <header className="mbar">
+        <div className="brand">{logo}<b>VenCare</b><span>Admin</span></div>
+        <div className="mmenu" ref={menuRef}>
+          <button type="button" className="mav" aria-haspopup="menu" aria-expanded={menuOpen} aria-label="Account menu" onClick={() => setMenuOpen((o) => !o)}>
+            {initials}
+          </button>
+          {menuOpen && (
+            <div className="mpop" role="menu">
+              <div className="mpop-who">
+                <b>{userName}</b>
+                <small>{repo?.isSample ? "Sample mode" : email ?? "Signed in"}</small>
+              </div>
+              <button type="button" role="menuitem" onClick={() => { setMenuOpen(false); exportCsv(); }} disabled={!items}>
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13.5h10" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                Export CSV
+              </button>
+              <a role="menuitem" href="/" target="_blank" rel="noreferrer">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4M13 3L7.5 8.5M11 9.5V13H3V5h3.5" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                View website
+              </a>
+              {onSignOut && (
+                <button type="button" role="menuitem" className="danger" onClick={() => { setMenuOpen(false); onSignOut(); }}>
+                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5H3.5a1 1 0 00-1 1v9a1 1 0 001 1H6M10.5 11l3-3-3-3M13.5 8H6" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  Sign out
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </header>
+
       <aside className="side">
         <div className="brand">
-          <svg width="26" height="30" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1.5L28 6v10.5c0 7.6-5.4 13.6-13 16-7.6-2.4-13-8.4-13-16V6z" fill="#fff" /><path d="M8.5 11l6.5 13 6.5-13" stroke="#FF5A1F" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          {logo}
           <b>VenCare</b><span>Admin</span>
         </div>
         <nav className="nav" aria-label="Admin">
           {VIEWS.map((v) => (
-            <button key={v.id} type="button" aria-current={view === v.id ? "page" : undefined} onClick={() => setView(v.id)}>
+            <button key={v.id} type="button" aria-current={view === v.id ? "page" : undefined} onClick={() => go(v.id)}>
               {v.icon}
               <span className="lbl-full">{v.label}</span>
               {v.id === "submissions" && newCount > 0 && <span className="count" aria-label={`${newCount} new`}>{newCount}</span>}
@@ -130,7 +188,7 @@ export default function AdminApp({ userName, email, onSignOut }: Props) {
           ))}
         </nav>
         <div className="side-foot">
-          <div className="av">{userName.slice(0, 2).toUpperCase()}</div>
+          <div className="av">{initials}</div>
           <div className="who">{userName}<small>{repo?.isSample ? "Sample mode" : email ?? "Signed in"}</small></div>
           {onSignOut && (
             <button type="button" className="signout" onClick={onSignOut} aria-label="Sign out" title="Sign out">
@@ -161,7 +219,7 @@ export default function AdminApp({ userName, email, onSignOut }: Props) {
               }}
             />
           </div>
-          <button className="btn" type="button" onClick={exportCsv} disabled={!items}>
+          <button className="btn export" type="button" onClick={exportCsv} disabled={!items}>
             <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13.5h10" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
             Export CSV
           </button>
@@ -187,6 +245,19 @@ export default function AdminApp({ userName, email, onSignOut }: Props) {
           )}
         </div>
       </div>
+
+      {/* Phone bottom tab bar: 3 destinations, always one tap away */}
+      <nav className="tabbar" aria-label="Admin sections">
+        {VIEWS.map((v) => (
+          <button key={v.id} type="button" aria-current={view === v.id ? "page" : undefined} onClick={() => go(v.id)}>
+            <span className="tb-ic">
+              {v.icon}
+              {v.id === "submissions" && newCount > 0 && <span className="tb-badge" aria-label={`${newCount} new`}>{newCount > 99 ? "99+" : newCount}</span>}
+            </span>
+            {v.label}
+          </button>
+        ))}
+      </nav>
 
       <SubmissionModal
         item={openItem}

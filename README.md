@@ -30,6 +30,7 @@ a filterable submissions table with a detail drawer (status, internal notes, act
 - `app/admin/` has its own root layout and `admin.css`, isolated from the marketing site styles, and is `noindex`
 - `components/admin/` UI
 - `lib/submissions/` data model (`types.ts`), helpers, sample data, and `repository.ts`
+- Preview the admin on sample data locally: `NEXT_PUBLIC_ADMIN_SAMPLE=1 npm run dev`, then open /admin
 
 ### Firebase (project `vencare-c1826`)
 
