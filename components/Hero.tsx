@@ -7,24 +7,21 @@ import { Arrow, SmallCheck, barWidth, delay } from "./icons";
 
 type HeroKey = "venue" | "guest" | "insurer";
 
-const copy: Record<HeroKey, { label: string; short: string; lede: string; cta: string; aud: Audience }> = {
+const copy: Record<HeroKey, { label: string; lede: string; cta: string; aud: Audience }> = {
   venue: {
     label: "Venue",
-    short: "Venue",
-    lede: "A wall-mounted epinephrine station for your restaurant or venue, kept stocked, in date, and ready for your staff. One subscription, nothing to manage.",
+    lede: "A wall-mounted epinephrine station, kept stocked, in date and compliant with California law, so your restaurant and staff are protected. One subscription. We handle the rest.",
     cta: "Bring VenCare to your venue",
     aud: "op",
   },
   guest: {
     label: "Guest with allergies",
-    short: "Guest",
     lede: "Imagine knowing, before you sit down, that help is on the wall. VenCare puts epinephrine where you eat, so a forgotten pen isn't the end of the story.",
     cta: "Tell us what would help",
     aud: "al",
   },
   insurer: {
     label: "Insurer",
-    short: "Insurer",
     lede: "A documented, auditable allergy response program for the restaurants you cover. Real loss control your accounts can stand behind.",
     cta: "Talk to us about a pilot",
     aud: "in",
@@ -59,8 +56,7 @@ export default function Hero() {
             <span className="aud-label">I&apos;m a</span>
             {(Object.keys(copy) as HeroKey[]).map((k) => (
               <button key={k} type="button" aria-pressed={key === k} onClick={() => pick(k)}>
-                <span className="full">{copy[k].label}</span>
-                <span className="short">{copy[k].short}</span>
+                {copy[k].label}
               </button>
             ))}
           </div>
@@ -112,7 +108,8 @@ export default function Hero() {
             </span>
             VenCare Ready venue
           </div>
-          <div className="status" role="img" aria-label="Example station status card: station 014, main dining room, ready">
+          <div className="status" role="img" aria-label="Prototype preview of a station status card: station 014, main dining room, ready">
+            <span className="proto-tag status-tag">Prototype preview</span>
             <div className="status-top">
               <span>STATION 014</span>
               <span className="live"><i aria-hidden="true" />Ready</span>
@@ -121,7 +118,7 @@ export default function Hero() {
             <div className="meter">
               <div className="meter-row"><span>Doses</span><div className="bar"><i style={barWidth(100)} /></div><b>2/2</b></div>
               <div className="meter-row"><span>Shelf life</span><div className="bar"><i style={barWidth(72)} /></div><b>8 mo</b></div>
-              <div className="meter-row"><span>Staff trained</span><div className="bar"><i className="o" style={barWidth(86)} /></div><b>86%</b></div>
+              <div className="meter-row"><span>Staff trained</span><div className="bar"><i className="o" style={barWidth(90)} /></div><b>90%</b></div>
             </div>
           </div>
         </div>

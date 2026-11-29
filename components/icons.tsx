@@ -4,6 +4,13 @@ import type { CSSProperties } from "react";
 export const delay = (s: number): CSSProperties => ({ ["--d" as string]: `${s}s` });
 export const barWidth = (pct: number): CSSProperties => ({ ["--w" as string]: `${pct}%` });
 
+/** Current VenCare logo (molecule mark + wordmark). `light` is the white-text version for dark backgrounds. */
+export function Logo({ light = false, height = 38 }: { light?: boolean; height?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="logo-img" src={light ? "/brand/vencare-logo-white.svg" : "/brand/vencare-logo.svg"} alt="VenCare" width={Math.round(height * 3.664)} height={height} />;
+}
+
+/** Previous shield mark, kept until the new logo is confirmed live. */
 export function LogoMark({ dark = false }: { dark?: boolean }) {
   return (
     <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true">

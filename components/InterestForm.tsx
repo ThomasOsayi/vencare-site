@@ -4,10 +4,10 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useAudience, type Audience } from "./AudienceContext";
 import { Arrow, ArrowUpRight, delay } from "./icons";
 
-// Replace with the live survey links.
+// Paste the live survey URLs here. Each link only shows once it has a real URL.
 const SURVEY_LINKS = {
-  operators: "#",
-  allergy: "#",
+  operators: "",
+  allergy: "",
 };
 
 const tabs: { id: Audience; label: string; short: string; value: string }[] = [
@@ -174,15 +174,21 @@ export default function InterestForm() {
             Your perspective <em>shapes what we build.</em>
           </h2>
           <p>We&apos;re hearing from guests, venues, and insurers about allergic emergency preparedness. Takes about a minute.</p>
-          <div className="side-links">
-            <span>Prefer the full survey?</span>
-            <a className="side-link" href={SURVEY_LINKS.operators} target="_blank" rel="noopener">
-              Restaurant operator survey <ArrowUpRight />
-            </a>
-            <a className="side-link" href={SURVEY_LINKS.allergy} target="_blank" rel="noopener">
-              Food allergy survey <ArrowUpRight />
-            </a>
-          </div>
+          {(SURVEY_LINKS.operators || SURVEY_LINKS.allergy) && (
+            <div className="side-links">
+              <span>Prefer the full survey?</span>
+              {SURVEY_LINKS.operators && (
+                <a className="side-link" href={SURVEY_LINKS.operators} target="_blank" rel="noopener">
+                  Restaurant operator survey <ArrowUpRight />
+                </a>
+              )}
+              {SURVEY_LINKS.allergy && (
+                <a className="side-link" href={SURVEY_LINKS.allergy} target="_blank" rel="noopener">
+                  Food allergy survey <ArrowUpRight />
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="form-card reveal" style={delay(0.1)}>
@@ -208,7 +214,7 @@ export default function InterestForm() {
                   {tabs.map((t) => (
                     <button key={t.id} type="button" aria-pressed={audience === t.id} onClick={() => setAudience(t.id)}>
                       <span className="full">{t.label}</span>
-                      <span className="short">{t.short}</span>
+                      <span className="short" aria-hidden="true">{t.short}</span>
                     </button>
                   ))}
                 </div>

@@ -11,12 +11,8 @@ type State =
   | { kind: "denied"; email: string }
   | { kind: "ok"; user: User };
 
-const Logo = () => (
-  <svg width="34" height="38" viewBox="0 0 30 34" aria-hidden="true">
-    <path d="M15 1.5L28 6v10.5c0 7.6-5.4 13.6-13 16-7.6-2.4-13-8.4-13-16V6z" fill="#0B2345" />
-    <path d="M8.5 11l6.5 13 6.5-13" stroke="#FF5A1F" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
+// eslint-disable-next-line @next/next/no-img-element
+const Logo = () => <img src="/brand/vencare-logo.svg" alt="VenCare" width={176} height={48} />;
 
 /**
  * Firebase configured: Google sign-in, then an allowlist check against the `admins/{email}` doc.
@@ -78,7 +74,7 @@ export default function AdminGate() {
     <main className="gate">
       <div className="gate-card">
         <Logo />
-        <h1>VenCare Admin</h1>
+        <h1>Team admin</h1>
         {state.kind === "loading" && <p className="q-n">Checking your session...</p>}
         {state.kind === "signed-out" && (
           <>

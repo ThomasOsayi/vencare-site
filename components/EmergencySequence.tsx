@@ -44,8 +44,8 @@ export default function EmergencySequence() {
         <div className="seq-grid">
           <div className="seq-visual reveal">
             <div className="seq-card" data-s={active + 1}>
-              <Image className="main" src="/assets/station.webp" alt="" aria-hidden="true" fill sizes="(max-width: 1040px) 440px, 560px" />
-              <Image className="alt" src="/assets/staff-mounting.webp" alt="" aria-hidden="true" fill sizes="(max-width: 1040px) 440px, 560px" />
+              <Image className="main" src="/assets/station.webp" alt="VenCare epinephrine station mounted on a restaurant wall" fill sizes="(max-width: 1040px) 440px, 560px" />
+              <Image className="alt" src="/assets/staff-mounting.webp" alt="Staff member mounting a VenCare station" fill sizes="(max-width: 1040px) 440px, 560px" />
               <div className="seq-tag" aria-live="polite">
                 <span className="n">{active + 1}</span>
                 <div>

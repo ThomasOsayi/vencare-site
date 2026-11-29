@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { AudienceLink } from "./AudienceContext";
-import { Arrow, LogoMark, NavyCheck, barWidth, delay } from "./icons";
+import { Arrow, Logo, NavyCheck, barWidth, delay } from "./icons";
+
+export const CONTACT_EMAIL = "hello@vencarehealth.com";
 
 const places = ["Restaurants", "Stadiums", "Campus dining", "Hotels", "Food halls", "Workplaces", "Event venues", "Schools"];
 
@@ -11,8 +13,12 @@ export function Places() {
         <span className="places-label">Built for</span>
         <div className="marquee">
           <div className="track" aria-hidden="true">
-            {[...places, ...places].map((p, i) => (
-              <span key={i}>{p}</span>
+            {places.map((p) => (
+              <span key={p}>{p}</span>
+            ))}
+            {/* Second copy only makes the scroll loop seamless; hidden when motion is reduced */}
+            {places.map((p) => (
+              <span key={`${p}-loop`} className="loop">{p}</span>
             ))}
           </div>
         </div>
@@ -50,7 +56,11 @@ export function Stats() {
         </div>
         <div className="gap-line reveal">
           <h3>When a guest&apos;s pen is at home, the only option is waiting for EMS. VenCare puts a second line of defense on the wall.</h3>
-          <p className="src">Sources: FARE and peer-reviewed food allergy research.</p>
+          <p className="src">Sources: FARE (Food Allergy Research &amp; Education) and peer-reviewed research.</p>
+        </div>
+        <div className="proof-strip reveal">
+          <span className="ps-k">Proof the model works</span>
+          <p>Venue epinephrine stations already work. In the UK, Kitt Medical supplies more than 5,000 venues. In the U.S., allergy nonprofits are now placing stations in restaurants. VenCare brings the model to California, built around compliance and liability protection.</p>
         </div>
       </div>
     </section>
@@ -105,11 +115,11 @@ export function Subscription() {
             </div>
             <h3>Readiness records</h3>
             <p>Station checks, training completion, and incident logs in one place. A documented preparedness story for your team, your landlord, and your insurer.</p>
-            <a href="#dashboard" style={{ fontWeight: 600, fontSize: 15, marginTop: "auto" }}>Preview the dashboard &rarr;</a>
+            <a href="/portal" style={{ fontWeight: 600, fontSize: 15, marginTop: "auto" }}>Preview the dashboard &rarr;</a>
           </div>
         </div>
         <div className="included reveal">
-          <span>Installation</span><span>Signage</span><span>Adult and child doses</span><span>Regular checks</span><span>Replacement after use</span><span>[PRICE] per station / month</span>
+          <span>Installation</span><span>Signage</span><span>Adult and child doses</span><span>Regular checks</span><span>Replacement after use</span><a className="price-cta" href="#join">Contact us for pricing <Arrow /></a>
         </div>
       </div>
     </section>
@@ -119,7 +129,7 @@ export function Subscription() {
 const stations = [
   { loc: "Main dining room", ready: true, exp: "Jun 2027", trained: "18/20" },
   { loc: "Patio bar", ready: true, exp: "Mar 2027", trained: "9/10" },
-  { loc: "Downtown location", ready: false, exp: "Nov 2026", trained: "14/15" },
+  { loc: "Downtown location", ready: false, exp: "Feb 2027", trained: "14/15" },
   { loc: "Event hall", ready: true, exp: "Aug 2027", trained: "12/13" },
 ];
 
@@ -139,9 +149,10 @@ export function Dashboard() {
             <li><NavyCheck /><span><b>Exportable records</b> to share with risk managers and carriers.</span></li>
           </ul>
         </div>
-        <div className="reveal" style={delay(0.1)}>
+        <div className="reveal dash-mock" style={delay(0.1)}>
+          <span className="proto-tag">Prototype preview</span>
           <div className="app" role="img" aria-label="Illustrative preview of the VenCare readiness dashboard showing station status, expiry dates and training completion for four example locations">
-            <div className="app-bar" aria-hidden="true"><i /><i /><i /><span>app.vencare.com / readiness</span></div>
+            <div className="app-bar" aria-hidden="true"><i /><i /><i /><span>portal.vencarehealth.com</span></div>
             <div className="app-body" aria-hidden="true">
               <div className="app-head"><b>Your stations</b><span className="pill-s g">3 of 4 ready</span></div>
               <div className="kpis">
@@ -164,7 +175,7 @@ export function Dashboard() {
               </table>
             </div>
           </div>
-          <p className="preview-note">Illustrative preview. Readiness tracking is in development.</p>
+          <p className="preview-note">Illustrative preview. Readiness tracking is in development. <a href="/portal">Open the portal preview &rarr;</a></p>
         </div>
       </div>
     </section>
@@ -220,7 +231,7 @@ export function Insurers() {
             </h2>
           </div>
           <p className="reveal" style={delay(0.1)}>
-            A visible, documented preparedness program is designed to reduce liability exposure. It gives the restaurants you cover a real allergy response plan you can point to.
+            Every VenCare station logs when epinephrine is used and what happened next. That gives carriers the claims data they need to treat allergy readiness as loss control.
           </p>
         </div>
         <div className="ins-grid">
@@ -273,15 +284,16 @@ export function About() {
           <p>We believe emergency preparedness should be visible, accessible, and easy for organizations to manage.</p>
           <div className="founders">
             {[
-              { i: "TF", n: "Tom Fathi", e: "tfathi@lion.lmu.edu" },
-              { i: "CD", n: "Cila David", e: "cdavid3@lion.lmu.edu" },
+              { i: "TF", n: "Tom Fathi" },
+              { i: "CD", n: "Cila David" },
             ].map((f) => (
               <div className="founder" key={f.n}>
                 <div className="fav" aria-hidden="true">{f.i}</div>
-                <div><b>{f.n}</b><small>Co-founder</small><a href={`mailto:${f.e}`}>{f.e}</a></div>
+                <div><b>{f.n}</b><small>Co-founder</small></div>
               </div>
             ))}
           </div>
+          <a className="contact-line" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </div>
       </div>
     </section>
@@ -308,24 +320,27 @@ export function Footer() {
     <footer>
       <div className="wrap foot">
         <div className="about">
-          <a className="logo" href="#top" aria-label="VenCare home">
-            <LogoMark dark />
-            <span className="wordmark">VenCare</span>
+          <a className="logo" href="/" aria-label="VenCare home">
+            <Logo light height={40} />
           </a>
           <span>Managed public-access emergency epinephrine preparedness for the places where people eat, work, study, and gather.</span>
+          <a className="foot-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </div>
         <div className="links">
-          <a href="#how">How it works</a>
-          <a href="#dashboard">Readiness</a>
-          <a href="#insurers">For insurers</a>
-          <a href="#about">About</a>
-          <a href="#faq">FAQ</a>
-          <a href="#join">Contact</a>
+          <a href="/#how">How it works</a>
+          <a href="/#protection">Protection</a>
+          <a href="/get-started">Get VenCare</a>
+          <a href="/compliance">Compliance</a>
+          <a href="/portal">Portal preview</a>
+          <a href="/#insurers">For insurers</a>
+          <a href="/#about">About</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/#join">Contact</a>
         </div>
       </div>
       <div className="wrap foot-bottom">
         <span>
-          &copy; {new Date().getFullYear()} VenCare. VenCare is an early-stage company. Nothing on this site is medical advice or a guarantee of any outcome. Always call 911 in an emergency.
+          &copy; 2026 VenCare. VenCare is an early-stage company. Station and portal screens shown are prototype previews. Nothing on this site is medical or legal advice. In an emergency, always call 911.
         </span>
         <a className="team-login" href="/admin" rel="nofollow">
           <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.5" fill="none" /><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" /></svg>
@@ -333,5 +348,94 @@ export function Footer() {
         </a>
       </div>
     </footer>
+  );
+}
+
+const lawCols = [
+  {
+    t: "A prescription",
+    law: "A licensed provider must prescribe the auto-injectors to your business.",
+    us: "We arrange the prescription through a licensed prescriber.",
+  },
+  {
+    t: "A certified employee",
+    law: "At least one employee must hold a state epinephrine certification, renewed at least every two years.",
+    us: "We arrange state-approved training and track every renewal date.",
+  },
+  {
+    t: "Records & reporting",
+    law: "An operations plan on site, inspection for expiry, and a report to the state within 30 days of every use.",
+    us: "We write your operations plan, swap pens before they expire, and file the report for you.",
+  },
+];
+
+export function Protection() {
+  return (
+    <section id="protection" className="section protection" aria-labelledby="prot-h">
+      <div className="wrap">
+        <div className="head reveal">
+          <span className="eyebrow">Why restaurants say no</span>
+          <h2 id="prot-h">
+            The real barrier isn&apos;t the epinephrine. <em>It&apos;s the liability.</em>
+          </h2>
+          <p>
+            72% of restaurant operators we surveyed named liability as their #1 concern about stocking epinephrine. California already has an answer. When a business follows the state&apos;s rules, Good Samaritan protections shield the business and its trained staff from civil liability. The rules are just hard to keep up with alone.
+          </p>
+        </div>
+        <div className="law-grid">
+          {lawCols.map((c, i) => (
+            <div className="law-col reveal" style={delay(i * 0.08)} key={c.t}>
+              <h3>{c.t}</h3>
+              <div className="law-req">
+                <small>The law requires</small>
+                <p>{c.law}</p>
+              </div>
+              <div className="law-us">
+                <small>VenCare handles</small>
+                <p>{c.us}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="prot-band reveal">
+          <p>Comply, and California&apos;s Good Samaritan protections shield your restaurant and staff. We make sure you comply.</p>
+          <a className="btn btn-primary" href="/compliance">
+            See how compliance works <Arrow />
+          </a>
+        </div>
+        <p className="legal-note reveal">California Health &amp; Safety Code §1797.197a; Civil Code §1714.23. This is general information, not legal advice.</p>
+      </div>
+    </section>
+  );
+}
+
+const journey = [
+  { v: "250", l: "people with food allergies surveyed" },
+  { v: "18", l: "restaurant operators surveyed" },
+  { v: "72%", l: "of restaurants named liability their #1 concern" },
+  { v: "1", l: "working station prototype" },
+];
+
+export function Progress() {
+  return (
+    <section id="progress" className="section progress-sec" aria-labelledby="prog-h">
+      <div className="wrap">
+        <div className="head center reveal">
+          <span className="eyebrow">Our journey so far</span>
+          <h2 id="prog-h">
+            Getting it right <em>before we scale.</em>
+          </h2>
+        </div>
+        <div className="journey">
+          {journey.map((j, i) => (
+            <div className="j-tile reveal" style={delay(i * 0.08)} key={j.l}>
+              <b>{j.v}</b>
+              <span>{j.l}</span>
+            </div>
+          ))}
+        </div>
+        <p className="journey-note reveal">Built during the LMU Incubator, with guidance from insurtech founders, legal counsel and allergy foundation partners.</p>
+      </div>
+    </section>
   );
 }

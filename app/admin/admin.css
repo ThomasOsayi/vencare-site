@@ -368,3 +368,6 @@ kbd{font:600 11px var(--sans);padding:2px 6px;border-radius:5px;border:1px solid
   .m-id h2{margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){.modal,.modal-scrim{transition:none}}
+.brand-logo{display:block;height:30px;width:auto}
+.mbar .brand-logo{height:26px}
+.gate-card img{height:44px;width:auto;margin-bottom:4px}

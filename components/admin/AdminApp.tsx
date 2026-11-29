@@ -135,15 +135,14 @@ export default function AdminApp({ userName, email, onSignOut }: Props) {
   };
 
   const initials = userName.slice(0, 2).toUpperCase();
-  const logo = (
-    <svg width="26" height="30" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1.5L28 6v10.5c0 7.6-5.4 13.6-13 16-7.6-2.4-13-8.4-13-16V6z" fill="#fff" /><path d="M8.5 11l6.5 13 6.5-13" stroke="#FF5A1F" strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  const logo = <img className="brand-logo" src="/brand/vencare-logo-white.svg" alt="VenCare" width={132} height={36} />;
 
   return (
     <div className="shell">
       {/* Phone/tablet app bar */}
       <header className="mbar">
-        <div className="brand">{logo}<b>VenCare</b><span>Admin</span></div>
+        <div className="brand">{logo}<span>Admin</span></div>
         <div className="mmenu" ref={menuRef}>
           <button type="button" className="mav" aria-haspopup="menu" aria-expanded={menuOpen} aria-label="Account menu" onClick={() => setMenuOpen((o) => !o)}>
             {initials}
@@ -176,7 +175,7 @@ export default function AdminApp({ userName, email, onSignOut }: Props) {
       <aside className="side">
         <div className="brand">
           {logo}
-          <b>VenCare</b><span>Admin</span>
+          <span>Admin</span>
         </div>
         <nav className="nav" aria-label="Admin">
           {VIEWS.map((v) => (
